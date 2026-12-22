@@ -6,12 +6,12 @@ const PORTFOLIO_DATA = {
 		cvFile: 'CV_DevinaDewi.pdf',
 		photo: 'assets/img/devina.png',
 		aboutLead: {
-			en: "I'm an Informatics Engineering graduate who enjoys working at the intersection of business and technology. I don't just build systems — I start by understanding the real problem: gathering requirements, mapping processes, and structuring data before designing a solution.",
-			id: 'Saya lulusan Teknik Informatika yang senang bekerja di persimpangan antara bisnis dan teknologi. Saya tidak sekadar membangun sistem — saya mulai dengan memahami masalah sebenarnya: menggali kebutuhan, memetakan proses, dan menata data sebelum merancang solusi.',
+			en: "I'm a Business and Systems Analyst with a developer background. I start with the real problem: I gather requirements, map the process and structure the data before anything gets designed, and I can build the system myself when needed.",
+			id: 'Saya Business dan Systems Analyst dengan latar belakang developer. Saya mulai dari masalah sebenarnya: menggali kebutuhan, memetakan proses, dan menata data sebelum apa pun dirancang, dan saya bisa membangun sistemnya sendiri bila diperlukan.',
 		},
 		aboutText: {
-			en: 'During my internship, I took a manual, fragmented process and turned it into a working digital system — owning everything from requirement analysis and database design to development and user validation. I hold the IBM Systems Analyst Professional Certificate and a BNSP Data Analyst certification and work comfortably across data analysis, system design, and full-stack development.',
-			id: 'Selama magang, saya mengubah proses manual yang tersebar menjadi sistem digital yang berfungsi — menangani semuanya dari analisis kebutuhan dan desain database hingga pengembangan dan validasi pengguna. Saya memegang IBM Systems Analyst Professional Certificate dan sertifikasi BNSP Data Analyst dan terbiasa bekerja lintas bidang: analisis data, desain sistem, dan pengembangan full-stack.',
+			en: 'During my internship at LM FEB UI, I was the only analyst and developer on SIMASTER, an asset management system that replaced spreadsheets, paper forms and WhatsApp approvals. I handled requirements, process redesign, a 55-table data model, development and user validation, and the system is now live in production. I hold the IBM Systems Analyst Professional Certificate and a BNSP Data Analyst certification.',
+			id: 'Selama magang di LM FEB UI, saya menjadi satu-satunya analis dan developer SIMASTER, sistem manajemen aset yang menggantikan spreadsheet, formulir kertas, dan persetujuan lewat WhatsApp. Saya menangani analisis kebutuhan, perancangan ulang proses, model data 55 tabel, pengembangan, hingga validasi pengguna, dan sistemnya kini sudah berjalan di production. Saya memegang IBM Systems Analyst Professional Certificate dan sertifikasi BNSP Data Analyst.',
 		},
 		aboutClosing: {
 			en: "I'm detail-oriented, a fast learner, and I care about solutions that actually fit what people need.",
@@ -19,31 +19,31 @@ const PORTFOLIO_DATA = {
 		},
 		roles: {
 			en: [
+				'Business Analyst',
 				'System Analyst',
 				'Data Analyst',
 				'Full-Stack Developer',
-				'Business Analyst',
 			],
 			id: [
+				'Analis Bisnis',
 				'Analis Sistem',
 				'Analis Data',
 				'Pengembang Full-Stack',
-				'Analis Bisnis',
 			],
 		},
 		tags: {
 			en: [
+				'Business Analyst',
 				'System Analyst',
 				'Data Analyst',
 				'Full-Stack Developer',
-				'Business Analyst',
 				'UI/UX',
 			],
 			id: [
+				'Analis Bisnis',
 				'Analis Sistem',
 				'Analis Data',
 				'Pengembang Full-Stack',
-				'Analis Bisnis',
 				'UI/UX',
 			],
 		},
@@ -71,8 +71,8 @@ const PORTFOLIO_DATA = {
 			title: 'S1 Teknik Informatika',
 			org: 'Universitas Esa Unggul',
 			desc: {
-				en: 'Graduated with a degree in Informatics Engineering. Completed a Data Analysis Bootcamp and Dicoding Machine Learning training, and actively participated in technology and data seminars.',
-				id: 'Lulus dari program studi Teknik Informatika. Menyelesaikan Bootcamp Data Analysis dan pelatihan Dicoding Machine Learning, serta aktif mengikuti seminar di bidang teknologi dan data.',
+				en: 'Graduated with a degree in Informatics Engineering, GPA 3.86. Thesis: a multi-agent AI system with human review for drafting consulting proposals. Completed a Data Analysis Bootcamp and Dicoding Machine Learning training, and actively participated in technology and data seminars.',
+				id: 'Lulus dari program studi Teknik Informatika dengan IPK 3,86. Skripsi: sistem multi-agen AI dengan peninjauan manusia untuk menyusun proposal konsultan. Menyelesaikan Bootcamp Data Analysis dan pelatihan Dicoding Machine Learning, serta aktif mengikuti seminar di bidang teknologi dan data.',
 			},
 		},
 	],
@@ -84,8 +84,8 @@ const PORTFOLIO_DATA = {
 			title: 'IT Intern',
 			org: 'Lembaga Management FEB UI',
 			desc: {
-				en: 'Developed an Asset Management system to digitize asset & inventory management, and built a multi-agent AI Proposal Generator to automate project proposal creation.',
-				id: 'Mengembangkan sistem Asset Management untuk digitalisasi pengelolaan aset & inventaris, serta membangun AI Proposal Generator berbasis multi-agent AI untuk mengotomatisasi pembuatan proposal proyek.',
+				en: 'Sole analyst and developer of SIMASTER, an asset management system with 17 modules and approval workflows, now live in production. Gathered requirements from General Affairs staff, redesigned the processes, modelled 55 tables and built the system in Laravel. Also built ProposalAI, a multi-agent AI proposal generator, as my thesis project.',
+				id: 'Satu-satunya analis dan developer SIMASTER, sistem manajemen aset dengan 17 modul dan alur persetujuan, kini berjalan di production. Menggali kebutuhan dari staf General Affairs, merancang ulang proses, memodelkan 55 tabel, dan membangun sistemnya dengan Laravel. Juga membangun ProposalAI, generator proposal berbasis multi-agen AI, sebagai proyek skripsi.',
 			},
 		},
 		{
@@ -101,6 +101,155 @@ const PORTFOLIO_DATA = {
 	],
 
 	projects: [
+		{
+			title: 'SIMASTER: Asset Management System',
+			category: ['system', 'web'],
+			tag: { en: 'Live in Production', id: 'Sudah Production' },
+			desc: {
+				en: 'Integrated asset management system for LM FEB UI, now live. 17 modules, 55 tables, recorded approval workflows and public request forms. I was the sole analyst and developer.',
+				id: 'Sistem manajemen aset terintegrasi untuk LM FEB UI yang kini sudah berjalan. 17 modul, 55 tabel, alur persetujuan yang tercatat, dan formulir permintaan publik. Saya satu-satunya analis dan developer.',
+			},
+			detail: {
+				en: 'LM FEB UI managed assets, room bookings, vehicle requests, warehouse stock and procurement through spreadsheets, paper forms and approvals over WhatsApp, so decisions left no record and double bookings were possible. I mapped the manual workflows with General Affairs staff, wrote the requirements and business rules, redesigned the processes around one approval pattern, and modelled the data. I then built the system, validated it with users until the flows matched their work, and handed it over for production use. The case study includes a BRD, functional specification with traceability matrix, as-is and to-be processes, state and sequence diagrams, a data dictionary and a retrospective review.',
+				id: 'LM FEB UI mengelola aset, peminjaman ruangan, permintaan kendaraan, stok gudang, dan pengadaan lewat spreadsheet, formulir kertas, dan persetujuan via WhatsApp, sehingga keputusan tidak tercatat dan bentrok jadwal bisa terjadi. Saya memetakan alur manual bersama staf General Affairs, menulis kebutuhan dan aturan bisnis, merancang ulang proses dengan satu pola persetujuan, dan memodelkan data. Setelah itu saya membangun sistemnya, memvalidasinya bersama pengguna sampai alurnya sesuai cara kerja mereka, lalu menyerahkannya untuk dipakai di production. Case study-nya memuat BRD, spesifikasi fungsional dengan traceability matrix, proses as-is dan to-be, state dan sequence diagram, data dictionary, serta retrospective review.',
+			},
+			highlights: {
+				en: [
+					'Live in production and run by LM FEB UI',
+					'17 modules: assets, loans, room and vehicle booking, warehouse, procurement, RKAT budget and more',
+					'55-table data model across 14 domains',
+					'Recorded approvals with rejection reasons; availability checks prevent double booking',
+					'Eight public forms and a status check for external parties',
+					'Retrospective review of the delivered system with recommended fixes',
+				],
+				id: [
+					'Sudah berjalan di production dan dioperasikan LM FEB UI',
+					'17 modul: aset, peminjaman, booking ruangan dan kendaraan, gudang, pengadaan, anggaran RKAT, dan lainnya',
+					'Model data 55 tabel dalam 14 domain',
+					'Persetujuan tercatat beserta alasan penolakan; cek ketersediaan mencegah bentrok jadwal',
+					'Delapan formulir publik dan cek status untuk pihak eksternal',
+					'Retrospective review atas sistem yang diserahkan, lengkap dengan rekomendasi perbaikan',
+				],
+			},
+			stack: ['Laravel 12', 'MySQL', 'Blade', 'Tailwind CSS', 'ERD', 'UML'],
+			images: [
+				'assets/img/asset-1.jpg',
+				'assets/img/asset-2.jpg',
+				'assets/img/asset-3.jpg',
+			],
+			year: '2025 - 2026',
+			github: 'https://github.com/pinpinpinaaaaaa/simaster-case-study',
+		},
+		{
+			title: 'ProposalAI: Multi-Agent Proposal Generator',
+			category: ['system', 'web'],
+			tag: { en: 'Thesis · AI with Human Review', id: 'Skripsi · AI dengan Peninjauan Manusia' },
+			desc: {
+				en: 'Eight AI agents draft a consulting proposal, budget and pitch deck from one RFP, with a consultant reviewing every step. Drafting time fell from 3 to 5 days to about 43 minutes in testing.',
+				id: 'Delapan agen AI menyusun proposal, anggaran, dan pitch deck konsultan dari satu RFP, dengan konsultan meninjau setiap langkah. Waktu penyusunan turun dari 3 sampai 5 hari menjadi sekitar 43 menit dalam pengujian.',
+			},
+			detail: {
+				en: 'At a management consulting firm, one consultant wrote the technical proposal, the budget and the pitch deck alone, in Word, Excel and PowerPoint, and numbers drifted between them. I analysed the process through observation, interviews and document study, then designed a seven-step wizard where AI agents draft each part and the consultant approves it before the next step starts. The AI never calculates money: budgets, taxes and three pricing schemes are computed by program code, and the internal and external budgets must match. A head of division gives final approval before anything is exported. The case study covers the BRD, functional specification with traceability matrix, process, system design and eight test scenarios.',
+				id: 'Di sebuah firma konsultan manajemen, satu konsultan menyusun proposal teknis, anggaran, dan pitch deck sendirian di Word, Excel, dan PowerPoint, dan angka di antara ketiganya sering tidak sama. Saya menganalisis prosesnya lewat observasi, wawancara, dan studi dokumen, lalu merancang wizard tujuh langkah: agen AI menyusun tiap bagian dan konsultan menyetujuinya sebelum langkah berikutnya dimulai. AI tidak pernah menghitung uang: anggaran, pajak, dan tiga skema harga dihitung oleh kode program, dan total anggaran internal dan eksternal harus sama. Kepala divisi memberi persetujuan akhir sebelum dokumen diekspor. Case study-nya memuat BRD, spesifikasi fungsional dengan traceability matrix, proses, desain sistem, dan delapan skenario uji.',
+			},
+			highlights: {
+				en: [
+					'Eight specialised agents with a seven-step human review wizard',
+					'Budget arithmetic in code, not AI: VAT, withholding tax, overhead and three pricing schemes',
+					'Average drafting time 42 min 40 s against a 3 to 5 day baseline',
+					'Budget accuracy test: zero difference against manual calculation',
+					'SUS usability score 75.5 (Good) from five consultants',
+					'Exports DOCX, XLSX with live formulas, and PPTX after final approval',
+				],
+				id: [
+					'Delapan agen khusus dengan wizard peninjauan manusia tujuh langkah',
+					'Perhitungan anggaran oleh kode, bukan AI: PPN, PPh, overhead, dan tiga skema harga',
+					'Rata-rata waktu penyusunan 42 menit 40 detik dibanding baseline 3 sampai 5 hari',
+					'Uji akurasi anggaran: nol selisih dibanding perhitungan manual',
+					'Skor usability SUS 75,5 (Good) dari lima konsultan',
+					'Ekspor DOCX, XLSX dengan rumus aktif, dan PPTX setelah persetujuan akhir',
+				],
+			},
+			stack: ['Laravel 11', 'MariaDB', 'Python (parsing)', 'OpenRouter LLM', 'Tailwind CSS'],
+			images: ['assets/img/ai-proposal-1.jpg', 'assets/img/ai-proposal-2.jpg'],
+			year: '2026',
+			github: 'https://github.com/pinpinpinaaaaaa/ai-proposal-generator-case-study',
+		},
+		{
+			title: 'Nusa ERP: Analysis Before Code',
+			category: 'system',
+			tag: { en: 'Business Analysis · In Progress', id: 'Analisis Bisnis · Berjalan' },
+			desc: {
+				en: 'ERP for a fictional halal food distributor, specified before any code is written and built module by module from January to July 2027.',
+				id: 'ERP untuk distributor makanan halal fiktif, dispesifikasikan sebelum kode ditulis dan dibangun modul demi modul dari Januari sampai Juli 2027.',
+			},
+			detail: {
+				en: 'PT Nusa Pangan Distribusi supplies about 850 outlets from 8 partner factories, with orders on WhatsApp, credit checked against a weekly spreadsheet and a 10-day month-end close. The blueprint phase produced a BRD with 37 business rules covering credit limits, discount authority, food compliance limits and Indonesian tax, order-to-cash processes in BPMN 2.0, 26 user stories with Gherkin acceptance criteria, a traceability matrix, use cases, status models, conceptual and physical data models, an OpenAPI draft and a test plan. Each later phase starts with its own specification.',
+				id: 'PT Nusa Pangan Distribusi memasok sekitar 850 outlet dari 8 pabrik mitra, dengan pesanan lewat WhatsApp, cek kredit dari spreadsheet mingguan, dan tutup buku 10 hari. Fase blueprint menghasilkan BRD dengan 37 aturan bisnis tentang limit kredit, wewenang diskon, batas gizi produk, dan pajak Indonesia, proses order-to-cash dalam BPMN 2.0, 26 user story dengan acceptance criteria Gherkin, traceability matrix, use case, model status, model data konseptual dan fisik, draf OpenAPI, serta test plan. Setiap fase berikutnya dimulai dengan spesifikasinya sendiri.',
+			},
+			highlights: {
+				en: [
+					'BRD with 37 business rules, risks and tracked open questions',
+					'Order to cash as-is and to-be in BPMN 2.0, with interim manual steps named',
+					'26 user stories with Gherkin acceptance criteria and a 3-sprint plan',
+					'Traceability from problem to rule, story and test case',
+					'Conceptual model for all phases and a 24-table physical model for Phase 1',
+				],
+				id: [
+					'BRD dengan 37 aturan bisnis, risiko, dan open question yang dilacak',
+					'Order to cash as-is dan to-be dalam BPMN 2.0, dengan langkah manual sementara yang dicatat',
+					'26 user story dengan acceptance criteria Gherkin dan rencana 3 sprint',
+					'Ketertelusuran dari masalah ke aturan, user story, dan test case',
+					'Model konseptual untuk semua fase dan model fisik 24 tabel untuk Fase 1',
+				],
+			},
+			stack: ['BPMN 2.0', 'UML', 'ERD', 'OpenAPI', 'FastAPI', 'PostgreSQL', 'Power BI'],
+			images: [
+				'assets/img/nusa-1.png',
+				'assets/img/nusa-2.png',
+				'assets/img/nusa-3.png',
+			],
+			year: '2026 - 2027',
+			github: 'https://github.com/pinpinpinaaaaaa/nusa-erp-case-study',
+		},
+		{
+			title: 'Digital Loan Pre-Approval: BA Case Study',
+			category: 'system',
+			tag: { en: 'Business Analysis', id: 'Analisis Bisnis' },
+			desc: {
+				en: 'An end-to-end business & systems analysis case study for an automated digital loan pre-approval and onboarding system (MVP).',
+				id: 'Studi kasus analisis bisnis & sistem end-to-end untuk sistem pra-persetujuan dan onboarding pinjaman digital otomatis (MVP).',
+			},
+			detail: {
+				en: 'A capstone case study (fictional scenario) covering the full business-analysis lifecycle: discovery & requirements (FR/NFR, MoSCoW, user stories with acceptance criteria), to-be process modeling (BPMN), business rules, data entity modeling, KPIs & dashboard design, Gherkin test cases & UAT, deployment readiness, and stakeholder communication. Every artifact is traceable from user story to business rule to test case. Produced as the capstone for the IBM Systems Analyst Professional Certificate.',
+				id: 'Studi kasus capstone (skenario fiktif) yang mencakup seluruh siklus analisis bisnis: discovery & kebutuhan (FR/NFR, MoSCoW, user story dengan acceptance criteria), pemodelan proses to-be (BPMN), business rules, pemodelan entitas data, KPI & desain dashboard, test case Gherkin & UAT, kesiapan deployment, serta komunikasi stakeholder. Setiap artefak dapat ditelusuri dari user story ke business rule hingga test case. Dibuat sebagai capstone IBM Systems Analyst Professional Certificate.',
+			},
+			highlights: {
+				en: [
+					'As-Is/To-Be process modeling (BPMN) with swimlanes',
+					'Requirements: FR/NFR, MoSCoW, user stories + acceptance criteria',
+					'Business rules, data entity model & KPI dashboard design',
+					'Gherkin test cases, UAT plan & deployment readiness',
+					'Full traceability: user story → business rule → test case',
+				],
+				id: [
+					'Pemodelan proses As-Is/To-Be (BPMN) dengan swimlane',
+					'Kebutuhan: FR/NFR, MoSCoW, user story + acceptance criteria',
+					'Business rules, model entitas data & desain dashboard KPI',
+					'Test case Gherkin, rencana UAT & kesiapan deployment',
+					'Ketertelusuran penuh: user story → business rule → test case',
+				],
+			},
+			stack: ['BPMN', 'SQL', 'IBM Cognos', 'Jira', 'Confluence'],
+			images: [
+				'assets/img/loan-ba-1.png',
+				'assets/img/loan-ba-2.png',
+				'assets/img/loan-ba-3.png',
+			],
+			year: '2026',
+			github:
+				'https://github.com/pinpinpinaaaaaa/digital-loan-onboarding-case-study',
+		},
 		{
 			title: 'Web Manajemen Kos',
 			category: 'web',
@@ -203,73 +352,6 @@ const PORTFOLIO_DATA = {
 			github: '',
 		},
 		{
-			title: 'Asset Management System',
-			category: ['system', 'web'],
-			tag: { en: 'Information System', id: 'Sistem Informasi' },
-			desc: {
-				en: 'A digital asset & inventory management system that improves the efficiency of asset tracking and monitoring.',
-				id: 'Sistem digitalisasi pengelolaan aset & inventaris untuk meningkatkan efisiensi pencatatan dan monitoring aset.',
-			},
-			detail: {
-				en: "An information system for digitizing an organization's asset and inventory management, replacing manual records with centralized digital tracking. The system helps monitor asset condition, location, and status in real time, making audits and reporting more efficient.",
-				id: 'Sistem informasi untuk digitalisasi pengelolaan aset dan inventaris organisasi, menggantikan pencatatan manual dengan pencatatan digital yang terpusat. Sistem ini membantu memonitor kondisi, lokasi, dan status aset secara real-time sehingga proses audit dan pelaporan menjadi lebih efisien.',
-			},
-			highlights: {
-				en: [
-					'Centralized asset & inventory records',
-					'Real-time monitoring of asset condition and location',
-					'Asset movement / status history log',
-					'Supports audit & reporting workflows',
-				],
-				id: [
-					'Pencatatan aset & inventaris terpusat',
-					'Monitoring kondisi dan lokasi aset secara real-time',
-					'Riwayat perpindahan/status aset',
-					'Mendukung proses audit & pelaporan',
-				],
-			},
-			stack: ['Web', 'Database'],
-			images: [
-				'assets/img/asset-1.jpg',
-				'assets/img/asset-2.jpg',
-				'assets/img/asset-3.jpg',
-			],
-			year: '2025',
-			github: 'https://github.com/pinpinpinaaaaaa/manajemen-aset-case-study',
-		},
-		{
-			title: 'AI Proposal Generator',
-			category: ['system', 'web'],
-			tag: { en: 'AI / Automation', id: 'AI / Otomasi' },
-			desc: {
-				en: 'A multi-agent AI project proposal generator - covering requirement analysis, cost estimation, and automatic document drafting.',
-				id: 'Generator proposal proyek berbasis multi-agent AI - mencakup analisis kebutuhan, estimasi biaya, dan penyusunan dokumen secara otomatis.',
-			},
-			detail: {
-				en: 'A project proposal generator that uses a multi-agent AI architecture to automate the proposal-writing process - from requirement analysis and cost estimation to drafting the final document. Each agent handles one stage of the pipeline, making proposal creation faster and more consistent.',
-				id: 'Sistem generator proposal proyek yang memanfaatkan arsitektur multi-agent AI untuk mengotomatisasi proses penyusunan proposal - mulai dari analisis kebutuhan proyek, estimasi biaya, hingga penyusunan dokumen akhir. Setiap agent bertanggung jawab atas satu tahapan, sehingga proses penyusunan proposal menjadi lebih cepat dan konsisten.',
-			},
-			highlights: {
-				en: [
-					'Automated project requirement analysis',
-					'Cost estimation based on historical data',
-					'Automatic proposal document generation',
-					'Multi-agent AI architecture for each pipeline stage',
-				],
-				id: [
-					'Analisis kebutuhan proyek secara otomatis',
-					'Estimasi biaya berbasis data historis',
-					'Penyusunan dokumen proposal otomatis',
-					'Arsitektur multi-agent AI untuk tiap tahapan proses',
-				],
-			},
-			stack: ['Python', 'Multi-Agent AI'],
-			images: ['assets/img/ai-proposal-1.jpg', 'assets/img/ai-proposal-2.jpg'],
-			year: '2026',
-			github: 'https://github.com/pinpinpinaaaaaa/proposal-ai-case-study',
-		},
-
-		{
 			title: 'Website Redesign & WordPress Migration',
 			category: 'web',
 			tag: { en: 'Redesign & Migration', id: 'Redesign & Migrasi' },
@@ -300,52 +382,14 @@ const PORTFOLIO_DATA = {
 			year: '2026',
 			github: '',
 		},
-		{
-			title: 'Digital Loan Pre-Approval — BA Case Study',
-			category: 'system',
-			tag: { en: 'Business Analysis', id: 'Analisis Bisnis' },
-			desc: {
-				en: 'An end-to-end business & systems analysis case study for an automated digital loan pre-approval and onboarding system (MVP).',
-				id: 'Studi kasus analisis bisnis & sistem end-to-end untuk sistem pra-persetujuan dan onboarding pinjaman digital otomatis (MVP).',
-			},
-			detail: {
-				en: 'A capstone case study (fictional scenario) covering the full business-analysis lifecycle: discovery & requirements (FR/NFR, MoSCoW, user stories with acceptance criteria), to-be process modeling (BPMN), business rules, data entity modeling, KPIs & dashboard design, Gherkin test cases & UAT, deployment readiness, and stakeholder communication. Every artifact is traceable from user story to business rule to test case. Produced as the capstone for the IBM Systems Analyst Professional Certificate.',
-				id: 'Studi kasus capstone (skenario fiktif) yang mencakup seluruh siklus analisis bisnis: discovery & kebutuhan (FR/NFR, MoSCoW, user story dengan acceptance criteria), pemodelan proses to-be (BPMN), business rules, pemodelan entitas data, KPI & desain dashboard, test case Gherkin & UAT, kesiapan deployment, serta komunikasi stakeholder. Setiap artefak dapat ditelusuri dari user story ke business rule hingga test case. Dibuat sebagai capstone IBM Systems Analyst Professional Certificate.',
-			},
-			highlights: {
-				en: [
-					'As-Is/To-Be process modeling (BPMN) with swimlanes',
-					'Requirements: FR/NFR, MoSCoW, user stories + acceptance criteria',
-					'Business rules, data entity model & KPI dashboard design',
-					'Gherkin test cases, UAT plan & deployment readiness',
-					'Full traceability: user story → business rule → test case',
-				],
-				id: [
-					'Pemodelan proses As-Is/To-Be (BPMN) dengan swimlane',
-					'Kebutuhan: FR/NFR, MoSCoW, user story + acceptance criteria',
-					'Business rules, model entitas data & desain dashboard KPI',
-					'Test case Gherkin, rencana UAT & kesiapan deployment',
-					'Ketertelusuran penuh: user story → business rule → test case',
-				],
-			},
-			stack: ['BPMN', 'SQL', 'IBM Cognos', 'Jira', 'Confluence'],
-			images: [
-				'assets/img/loan-ba-1.png',
-				'assets/img/loan-ba-2.png',
-				'assets/img/loan-ba-3.png',
-			],
-			year: '2026',
-			github:
-				'https://github.com/pinpinpinaaaaaa/digital-loan-onboarding-case-study',
-		},
 	],
 
 	certifications: [
 		{
 			title: 'IBM Systems Analyst Professional Certificate',
-			issuer: 'IBM — Coursera',
+			issuer: 'IBM · Coursera',
 			year: '2026',
-			url: 'https://www.linkedin.com/safety/go/?url=https%3A%2F%2Fwww.coursera.org%2Faccount%2Faccomplishments%2Fprofessional-cert%2Fcertificate%2F8XIXB6ZE50L7&urlhash=3uY-&mt=5h-j7Eepsf7bgDdMtbJkMsw1XPDe46AiIw3wHDamlhmIr-6jDMHleqnzClv4BewTXzOeyB1mF5sh69aqKQi2qYhilcyGjdCkBELytgFbLwKdxrxU3-Yws2vj7nUEMRazsEmuTF_7ML1NJaUDJR4Vao8TGJrxmK_zVHJNHGCkpy5ZwBerRdduRvYW01LB&isSdui=true&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_certifications_details%3Bn%2F2vg%2B6%2BScmAses6BnsAOw%3D%3D',
+			url: 'https://www.coursera.org/account/accomplishments/professional-cert/certificate/8XIXB6ZE50L7',
 		},
 		{
 			title: 'Sertifikasi BNSP - Data Analyst',
@@ -369,14 +413,15 @@ const PORTFOLIO_DATA = {
 
 	skills: {
 		webTitle: { en: 'Web Development', id: 'Web Development' },
-		webNote: { en: 'Core strength', id: 'Keahlian utama' },
+		webNote: { en: 'Proficient', id: 'Mahir' },
 		web: [
 			{ name: 'HTML & CSS', level: 90 },
 			{ name: 'WordPress', level: 85 },
 			{ name: 'PHP', level: 78 },
 			{ name: 'MySQL', level: 80 },
 			{ name: 'JavaScript', level: 75 },
-			{ name: 'Flask', level: 70 },
+			{ name: 'Laravel', level: 78 },
+			{ name: 'Python (Flask, FastAPI)', level: 70 },
 		],
 		dataTitle: { en: 'Data & Analytics', id: 'Data & Analytics' },
 		dataNote: { en: 'Proficient', id: 'Mahir' },
@@ -392,14 +437,14 @@ const PORTFOLIO_DATA = {
 			en: 'System Analysis & Design',
 			id: 'Analisis & Desain Sistem',
 		},
-		systemNote: { en: 'Proficient', id: 'Mahir' },
+		systemNote: { en: 'Core strength', id: 'Keahlian utama' },
 		system: [
-			{ name: 'Requirement Gathering', level: 85 },
-			{ name: 'Business Process Mapping', level: 80 },
+			{ name: 'Requirements Elicitation (BRD / FSD)', level: 85 },
+			{ name: 'User Stories & Acceptance Criteria', level: 85 },
+			{ name: 'Process Modelling (BPMN)', level: 80 },
+			{ name: 'UML (Use Case, Sequence, State)', level: 80 },
 			{ name: 'Database Design (ERD)', level: 85 },
-			{ name: 'System Documentation', level: 80 },
-			{ name: 'Flowcharting (Draw.io)', level: 85 },
-			{ name: 'SDLC / Agile', level: 75 },
+			{ name: 'Traceability & UAT', level: 80 },
 		],
 	},
 };
@@ -409,9 +454,9 @@ const I18N = {
 		loader: 'Loading Portfolio',
 		meta: {
 			title:
-				'Devina Dewi — Business & Technology | Systems, Data & Development',
+				'Devina Dewi · Business & Systems Analyst',
 			description:
-				'Informatics Engineering graduate bridging business, data, and technology. Experienced in requirement analysis, system design, data structuring, and full-stack development.',
+				'Business and Systems Analyst with a developer background. Case studies in requirements, process modelling, data design and testing, including a system now live in production.',
 		},
 		nav: {
 			home: 'Home',
@@ -428,13 +473,13 @@ const I18N = {
 			greeting: "Hello, I'm",
 			roleIntro: 'a',
 			subtitle:
-				'I bridge business needs and technology — analyzing requirements, designing systems, and building solutions end-to-end. From mapping business processes and structuring data to full-stack development, I turn problems into working products that people actually use.',
+				'I turn messy business processes into clear requirements, process models and data designs, then into systems people use. My internship system is live in production.',
 			ctaProjects: 'View Projects',
 			ctaCv: 'Download CV',
 			metaProject: 'Projects',
 			metaExperience: 'Experience',
 			metaCertificate: 'Certificates',
-			badgeSystem: 'System Analyst',
+			badgeSystem: 'Business & System Analyst',
 			badgeData: 'Data Analyst',
 			badgeFullstack: 'Full-Stack Developer',
 			currently: 'Currently',
@@ -475,7 +520,7 @@ const I18N = {
 		contact: {
 			eyebrow: '06 - Contact',
 			titleHtml: "Let's build something <em>meaningful</em>.",
-			lead: "Feel free to reach out by email or through the channels below — I'm happy to talk about internships, full-time opportunities, or collaboration in systems, data, and technology.",
+			lead: "Reach me by email or the channels below. I'm open to Business Analyst and System Analyst roles, and happy to talk about systems, data and process work.",
 		},
 		footer: {
 			tagline: 'Crafted with care.',
@@ -493,9 +538,9 @@ const I18N = {
 		loader: 'Memuat Portofolio',
 		meta: {
 			title:
-				'Devina Dewi — Business & Technology | Systems, Data & Development',
+				'Devina Dewi · Business & Systems Analyst',
 			description:
-				'Lulusan Teknik Informatika yang menjembatani bisnis, data, dan teknologi. Berpengalaman dalam analisis kebutuhan, desain sistem, penataan data, dan pengembangan full-stack.',
+				'Business dan Systems Analyst dengan latar belakang developer. Case study tentang analisis kebutuhan, pemodelan proses, desain data, dan pengujian, termasuk sistem yang sudah berjalan di production.',
 		},
 		nav: {
 			home: 'Beranda',
@@ -512,13 +557,13 @@ const I18N = {
 			greeting: 'Halo, saya',
 			roleIntro: 'seorang',
 			subtitle:
-				'Saya menjembatani kebutuhan bisnis dan teknologi — menganalisis kebutuhan, merancang sistem, dan membangun solusi secara menyeluruh. Mulai dari memetakan proses bisnis dan menata data hingga pengembangan full-stack, saya mengubah masalah menjadi produk yang benar-benar digunakan.',
+				'Saya mengubah proses bisnis yang berantakan menjadi kebutuhan, model proses, dan desain data yang jelas, lalu menjadi sistem yang dipakai orang. Sistem hasil magang saya sudah berjalan di production.',
 			ctaProjects: 'Lihat Project',
 			ctaCv: 'Unduh CV',
 			metaProject: 'Project',
 			metaExperience: 'Pengalaman',
 			metaCertificate: 'Sertifikat',
-			badgeSystem: 'System Analyst',
+			badgeSystem: 'Business & System Analyst',
 			badgeData: 'Data Analyst',
 			badgeFullstack: 'Full-Stack Developer',
 			currently: 'Saat ini',
@@ -559,7 +604,7 @@ const I18N = {
 		contact: {
 			eyebrow: '06 - Kontak',
 			titleHtml: 'Mari membangun sesuatu yang <em>bermakna</em>.',
-			lead: 'Jangan ragu menghubungi saya lewat email atau kanal di bawah — saya senang berdiskusi tentang magang, peluang kerja penuh waktu, atau kolaborasi di bidang sistem, data, dan teknologi.',
+			lead: 'Hubungi saya lewat email atau kanal di bawah. Saya terbuka untuk posisi Business Analyst dan System Analyst, dan senang berdiskusi tentang sistem, data, dan proses bisnis.',
 		},
 		footer: {
 			tagline: 'Dibuat dengan sepenuh hati.',
