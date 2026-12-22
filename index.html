@@ -3,10 +3,10 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Devina Dewi — Business &amp; Technology | Systems, Data &amp; Development</title>
+		<title>Devina Dewi · Business &amp; Systems Analyst</title>
 		<meta
 			name="description"
-			content="Informatics Engineering graduate bridging business, data, and technology. Experienced in requirement analysis, system design, data structuring, and full-stack development."
+			content="Business and Systems Analyst with a developer background. Case studies in requirements, process modelling, data design and testing."
 		/>
 		<link rel="icon" type="image/svg+xml" href="favicon.svg" />
 		<link rel="alternate icon" href="favicon.ico" />
@@ -703,6 +703,48 @@
 				font-size: 14.5px;
 				color: var(--ink);
 				font-weight: 500;
+			}
+			.skills-hint {
+				font-size: 14px;
+				color: var(--muted);
+				max-width: 46ch;
+			}
+			.skill-btn {
+				width: 100%;
+				text-align: left;
+				border-radius: 6px;
+				transition: color 0.2s ease, padding 0.2s var(--ease);
+			}
+			.skill-btn:hover,
+			.skill-btn:focus-visible {
+				padding-left: 6px;
+			}
+			.skill-btn:hover .skill-name,
+			.skill-btn:focus-visible .skill-name {
+				color: var(--accent);
+			}
+			.skill-count {
+				font-size: 12.5px;
+				color: var(--muted);
+				white-space: nowrap;
+			}
+			.skill-btn:hover .skill-count {
+				color: var(--ink);
+			}
+			.skill-extra {
+				font-size: 12px;
+				color: var(--muted);
+				font-style: italic;
+				white-space: nowrap;
+			}
+			.chip.chip-skill {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+			}
+			.chip.chip-skill svg {
+				width: 12px;
+				height: 12px;
 			}
 			.skill-segments {
 				display: flex;
@@ -1426,7 +1468,7 @@
 						</h1>
 						<div class="hero-roles" id="heroRoles"></div>
 						<p class="hero-sub" data-i18n="hero.subtitle">
-							I bridge business needs and technology — analyzing requirements, designing systems, and building solutions end-to-end. From mapping business processes and structuring data to full-stack development, I turn problems into working products that people actually use.
+							I turn messy business processes into clear requirements, process models and data designs, then into systems people use.
 						</p>
 						<div class="hero-actions">
 							<a href="#projects" class="btn-primary" data-i18n="hero.ctaProjects">View Projects</a>
@@ -1475,7 +1517,8 @@
 			<section class="section section-tint" id="skills">
 				<div class="container">
 					<div class="section-head">
-						<h2 data-i18n-html="skills.titleHtml">Tools I work with <em>daily</em>.</h2>
+						<h2 data-i18n-html="skills.titleHtml">Tools, <em>backed by projects</em>.</h2>
+						<p class="skills-hint" data-i18n="skills.hint">Each tool is counted from my projects. Click one to see where I used it.</p>
 					</div>
 					<div class="skills-grid" id="skillsGrid"></div>
 				</div>
@@ -1491,6 +1534,7 @@
 							<button class="chip" data-filter="system" data-i18n="projects.filterSystem">System Design</button>
 							<button class="chip" data-filter="data" data-i18n="projects.filterData">Data &amp; Analytics</button>
 							<button class="chip" data-filter="web" data-i18n="projects.filterWeb">Web Development</button>
+							<button class="chip chip-skill" id="skillChip" hidden></button>
 						</div>
 					</div>
 					<div class="work-list" id="workList"></div>
@@ -1525,7 +1569,7 @@
 						</h2>
 					</div>
 					<p class="lead contact-lead" data-i18n="contact.lead">
-						Feel free to reach out by email or through the channels below — I'm happy to talk about internships, full-time opportunities, or collaboration in systems, data, and technology.
+						Reach me by email or the channels below.
 					</p>
 					<ul class="contact-list" id="contactList"></ul>
 				</div>
@@ -1680,13 +1724,44 @@
 					document.querySelectorAll('.work-panel').forEach((el) => workIo.observe(el));
 				}
 
+				// ---- Skills derived from project stacks ----
+				const SK = D.skills || {};
+				function canon(name) {
+					const n = String(name || '').trim();
+					return (SK.aliases && SK.aliases[n]) || n;
+				}
+				function projectSkills(p) {
+					const out = new Set();
+					(p.stack || []).forEach((raw) => {
+						const n = canon(raw);
+						if (!n) return;
+						out.add(n);
+						((SK.implies && SK.implies[n]) || []).forEach((x) => out.add(x));
+					});
+					return [...out];
+				}
+				function buildSkillIndex() {
+					const idx = new Map();
+					(D.projects || []).forEach((p, i) => {
+						projectSkills(p).forEach((n) => {
+							if (!idx.has(n)) idx.set(n, { name: n, projects: [], extra: null });
+							idx.get(n).projects.push(i);
+						});
+					});
+					(SK.extra || []).forEach((e) => {
+						const n = canon(e.name);
+						if (!idx.has(n)) idx.set(n, { name: n, projects: [], extra: e.reason });
+					});
+					return idx;
+				}
+				const SKILL_INDEX = buildSkillIndex();
+				const groupOf = (n) => (SK.groupOf && SK.groupOf[n]) || 'dev';
+				let skillFilter = null;
+
 				const nProjects = (D.projects || []).length;
 				const nExp = (D.experience || []).length;
 				const nCert = (D.certifications || []).length;
-				const nSkill =
-					((D.skills && D.skills.web) || []).length +
-					((D.skills && D.skills.data) || []).length +
-					((D.skills && D.skills.system) || []).length;
+				const nSkill = SKILL_INDEX.size;
 
 				const cvBtn = $('downloadCv');
 				if (cvBtn) {
@@ -1697,15 +1772,6 @@
 					} else {
 						cvBtn.style.display = 'none';
 					}
-				}
-
-				function segMarkup(level) {
-					const filled = Math.max(1, Math.min(4, Math.round((Number(level) || 0) / 25)));
-					let out = '';
-					for (let i = 1; i <= 4; i++) {
-						out += `<i class="seg${i <= filled ? ' on' : ''}"></i>`;
-					}
-					return `<span class="skill-segments"><span class="sr-only">${filled} / 4</span>${out}</span>`;
 				}
 
 				function render(isInitial) {
@@ -1752,25 +1818,29 @@
 							.join(''),
 					);
 
-					const sk = D.skills || {};
+					const groups = SK.groups || [];
+					const countLabel = (n) =>
+						n === 1 ? s.skills.projectOne : String(s.skills.projectMany).replace('{n}', n);
 					set(
 						'skillsGrid',
-						[
-							{ title: t(sk.webTitle) || 'Web Development', note: t(sk.webNote) || '', list: sk.web },
-							{ title: t(sk.dataTitle) || 'Data & Analytics', note: t(sk.dataNote) || '', list: sk.data },
-							{ title: t(sk.systemTitle) || 'System Analysis & Design', note: t(sk.systemNote) || '', list: sk.system },
-						]
-							.map(
-								(b) => `<div class="skill-group">
-									<div class="skill-group-head"><h3>${esc(b.title)}</h3><span class="skill-group-note">${esc(b.note)}</span></div>
-									<div class="skill-rows">${(b.list || [])
-										.map(
-											(item) =>
-												`<div class="skill-row"><span class="skill-name">${esc(item.name)}</span>${segMarkup(item.level)}</div>`,
-										)
-										.join('')}</div>
-								</div>`,
-							)
+						groups
+							.map((g) => {
+								const items = [...SKILL_INDEX.values()]
+									.filter((it) => groupOf(it.name) === g.id)
+									.sort((x, y) => y.projects.length - x.projects.length || x.name.localeCompare(y.name));
+								if (!items.length) return '';
+								const rows = items
+									.map((it) =>
+										it.projects.length
+											? `<button type="button" class="skill-row skill-btn" data-skill="${esc(it.name)}"><span class="skill-name">${esc(it.name)}</span><span class="skill-count">${esc(countLabel(it.projects.length))}</span></button>`
+											: `<div class="skill-row"><span class="skill-name">${esc(it.name)}</span><span class="skill-extra">${esc(t(it.extra))}</span></div>`,
+									)
+									.join('');
+								return `<div class="skill-group">
+									<div class="skill-group-head"><h3>${esc(t(g.title))}</h3><span class="skill-group-note">${esc(t(g.note) || '')}</span></div>
+									<div class="skill-rows">${rows}</div>
+								</div>`;
+							})
 							.join(''),
 					);
 
@@ -1790,7 +1860,7 @@
 								const thumbImg = thumb
 									? `<img src="${esc(thumb)}" alt="${esc(p.title)}" loading="lazy" onerror="this.parentElement.classList.add('is-empty');this.remove()" />`
 									: '';
-								return `<article class="work-panel" data-cat="${cat}" data-year="${esc(p.year || '')}" data-index="${i}">
+								return `<article class="work-panel" data-cat="${cat}" data-year="${esc(p.year || '')}" data-skills="${esc(projectSkills(p).join('|'))}" data-index="${i}">
 									<div class="work-media" data-open data-fallback="${initial}">${thumbImg}</div>
 									<div class="work-info">
 										<div class="work-meta"><span>${esc(p.year || '')}</span><span>${esc(t(p.tag))}</span></div>
@@ -1975,26 +2045,56 @@
 				function applyFilter() {
 					const year = featuredYear();
 					$('yearChip').textContent = year;
+					const chip = $('skillChip');
+					if (skillFilter) {
+						chip.hidden = false;
+						chip.innerHTML = `${esc(skillFilter)} <svg aria-hidden="true"><use href="#icon-close"></use></svg>`;
+						chip.setAttribute('aria-label', `${currentStrings().projects.filterClear}: ${skillFilter}`);
+					} else {
+						chip.hidden = true;
+					}
 					const active = document.querySelector('.chip.active');
-					const f = active ? active.dataset.filter : 'all';
+					const f = skillFilter ? 'skill' : active ? active.dataset.filter : 'all';
 					let shown = 0;
 					document.querySelectorAll('.work-panel').forEach((p) => {
 						const visible =
 							f === 'all' ||
-							(f === 'year' ? p.dataset.year.includes(year) : p.dataset.cat.split(' ').includes(f));
+							(f === 'skill'
+								? p.dataset.skills.split('|').includes(skillFilter)
+								: f === 'year'
+									? p.dataset.year.includes(year)
+									: p.dataset.cat.split(' ').includes(f));
 						p.style.display = visible ? '' : 'none';
 						// alternate left/right among visible panels only
 						p.classList.toggle('is-flip', visible && shown++ % 2 === 1);
 					});
 				}
 
+				function setSkillFilter(name) {
+					skillFilter = name;
+					document.querySelectorAll('.chip').forEach((x) => x.classList.remove('active'));
+					if (name) $('skillChip').classList.add('active');
+					else document.querySelector('.chip[data-filter="all"]').classList.add('active');
+					applyFilter();
+				}
 				document.querySelectorAll('.chip').forEach((c) =>
 					c.addEventListener('click', () => {
+						if (c.id === 'skillChip') {
+							setSkillFilter(null);
+							return;
+						}
+						skillFilter = null;
 						document.querySelectorAll('.chip').forEach((x) => x.classList.remove('active'));
 						c.classList.add('active');
 						applyFilter();
 					}),
 				);
+				$('skillsGrid').addEventListener('click', (e) => {
+					const btn = e.target.closest('[data-skill]');
+					if (!btn) return;
+					setSkillFilter(btn.dataset.skill);
+					document.getElementById('projects').scrollIntoView({ behavior: 'smooth', block: 'start' });
+				});
 
 				document
 					.getElementById('toTop')

@@ -131,7 +131,7 @@ const PORTFOLIO_DATA = {
 					'Retrospective review atas sistem yang diserahkan, lengkap dengan rekomendasi perbaikan',
 				],
 			},
-			stack: ['Laravel 12', 'MySQL', 'Blade', 'Tailwind CSS', 'ERD', 'UML'],
+			stack: ['BRD', 'RTM', 'ERD', 'UML', 'UAT', 'Laravel 12', 'MySQL', 'Blade', 'Tailwind CSS'],
 			images: [
 				'assets/img/asset-1.jpg',
 				'assets/img/asset-2.jpg',
@@ -170,7 +170,7 @@ const PORTFOLIO_DATA = {
 					'Ekspor DOCX, XLSX dengan rumus aktif, dan PPTX setelah persetujuan akhir',
 				],
 			},
-			stack: ['Laravel 11', 'MariaDB', 'Python (parsing)', 'OpenRouter LLM', 'Tailwind CSS'],
+			stack: ['BRD', 'RTM', 'ERD', 'UML', 'UAT', 'Laravel 11', 'MariaDB', 'Python (parsing)', 'OpenRouter LLM', 'Tailwind CSS'],
 			images: ['assets/img/ai-proposal-1.jpg', 'assets/img/ai-proposal-2.jpg'],
 			year: '2026',
 			github: 'https://github.com/pinpinpinaaaaaa/ai-proposal-generator-case-study',
@@ -203,7 +203,7 @@ const PORTFOLIO_DATA = {
 					'Model konseptual untuk semua fase dan model fisik 24 tabel untuk Fase 1',
 				],
 			},
-			stack: ['BPMN 2.0', 'UML', 'ERD', 'OpenAPI', 'FastAPI', 'PostgreSQL', 'Power BI'],
+			stack: ['BRD', 'User Stories', 'Gherkin', 'RTM', 'BPMN 2.0', 'UML', 'ERD', 'OpenAPI', 'FastAPI', 'PostgreSQL', 'Power BI'],
 			images: [
 				'assets/img/nusa-1.png',
 				'assets/img/nusa-2.png',
@@ -240,7 +240,7 @@ const PORTFOLIO_DATA = {
 					'Ketertelusuran penuh: user story → business rule → test case',
 				],
 			},
-			stack: ['BPMN', 'SQL', 'IBM Cognos', 'Jira', 'Confluence'],
+			stack: ['User Stories', 'Gherkin', 'RTM', 'UAT', 'BPMN', 'SQL', 'IBM Cognos', 'Jira', 'Confluence'],
 			images: [
 				'assets/img/loan-ba-1.png',
 				'assets/img/loan-ba-2.png',
@@ -423,40 +423,59 @@ const PORTFOLIO_DATA = {
 		},
 	],
 
+	// Skills are built from the "stack" of every project, so each tool links to real work.
+	// groups: how tools are grouped on the page. groupOf: which group a tool belongs to
+	// (tools not listed go to "dev"). aliases: merge spellings. implies: a tool that also
+	// counts as another (a Laravel project is also a PHP project). extra: tools you want to
+	// show without a project yet, with the reason shown instead of a project count.
 	skills: {
-		webTitle: { en: 'Web Development', id: 'Web Development' },
-		webNote: { en: 'Proficient', id: 'Mahir' },
-		web: [
-			{ name: 'HTML & CSS', level: 90 },
-			{ name: 'WordPress', level: 85 },
-			{ name: 'PHP', level: 78 },
-			{ name: 'MySQL', level: 80 },
-			{ name: 'JavaScript / React', level: 75 },
-			{ name: 'Laravel', level: 78 },
-			{ name: 'Python (Flask, FastAPI)', level: 70 },
+		groups: [
+			{ id: 'analysis', title: { en: 'Analysis & Design', id: 'Analisis & Desain' }, note: { en: 'Core strength', id: 'Keahlian utama' } },
+			{ id: 'data', title: { en: 'Data & Databases', id: 'Data & Database' }, note: { en: 'Proficient', id: 'Mahir' } },
+			{ id: 'dev', title: { en: 'Development', id: 'Pengembangan' }, note: { en: 'Proficient', id: 'Mahir' } },
 		],
-		dataTitle: { en: 'Data & Analytics', id: 'Data & Analytics' },
-		dataNote: { en: 'Proficient', id: 'Mahir' },
-		data: [
-			{ name: 'Microsoft Excel', level: 85 },
-			{ name: 'SQL', level: 80 },
-			{ name: 'Data Visualization', level: 78 },
-			{ name: 'Power BI', level: 75 },
-			{ name: 'Python', level: 70 },
-			{ name: 'Machine Learning', level: 60 },
-		],
-		systemTitle: {
-			en: 'System Analysis & Design',
-			id: 'Analisis & Desain Sistem',
+		groupOf: {
+			BRD: 'analysis',
+			'User Stories': 'analysis',
+			Gherkin: 'analysis',
+			'Traceability matrix (RTM)': 'analysis',
+			UAT: 'analysis',
+			BPMN: 'analysis',
+			UML: 'analysis',
+			ERD: 'analysis',
+			OpenAPI: 'analysis',
+			Jira: 'analysis',
+			Confluence: 'analysis',
+			'Power BI': 'data',
+			'IBM Cognos': 'data',
+			SQL: 'data',
+			MySQL: 'data',
+			MariaDB: 'data',
+			PostgreSQL: 'data',
+			Excel: 'data',
 		},
-		systemNote: { en: 'Core strength', id: 'Keahlian utama' },
-		system: [
-			{ name: 'Requirements Elicitation (BRD / FSD)', level: 85 },
-			{ name: 'User Stories & Acceptance Criteria', level: 85 },
-			{ name: 'Process Modelling (BPMN)', level: 80 },
-			{ name: 'UML (Use Case, Sequence, State)', level: 80 },
-			{ name: 'Database Design (ERD)', level: 85 },
-			{ name: 'Traceability & UAT', level: 80 },
+		aliases: {
+			'BPMN 2.0': 'BPMN',
+			RTM: 'Traceability matrix (RTM)',
+			'Laravel 11': 'Laravel',
+			'Laravel 12': 'Laravel',
+			'Python (parsing)': 'Python',
+			JS: 'JavaScript',
+			'OpenRouter LLM': 'LLM (OpenRouter)',
+		},
+		implies: {
+			Laravel: ['PHP'],
+			WordPress: ['PHP'],
+			FastAPI: ['Python'],
+			Flask: ['Python'],
+			React: ['JavaScript'],
+			MySQL: ['SQL'],
+			MariaDB: ['SQL'],
+			PostgreSQL: ['SQL'],
+		},
+		extra: [
+			{ name: 'Excel', reason: { en: 'Power BI certificate', id: 'Sertifikat Power BI' } },
+			{ name: 'React', reason: { en: 'Freelance work', id: 'Pekerjaan freelance' } },
 		],
 	},
 };
@@ -506,7 +525,10 @@ const I18N = {
 		},
 		skills: {
 			eyebrow: '02 - Skills',
-			titleHtml: 'Tools I work with <em>daily</em>.',
+			titleHtml: 'Tools, <em>backed by projects</em>.',
+			hint: 'Each tool is counted from my projects. Click one to see where I used it.',
+			projectOne: '1 project',
+			projectMany: '{n} projects',
 		},
 		projects: {
 			eyebrow: '03 - Projects',
@@ -515,6 +537,7 @@ const I18N = {
 			filterSystem: 'System Design',
 			filterData: 'Data & Analytics',
 			filterWeb: 'Web Development',
+			filterClear: 'Clear filter',
 			viewDetails: 'View Details',
 		},
 		certifications: {
@@ -542,7 +565,7 @@ const I18N = {
 			close: 'Close',
 			gallery: 'Screenshots',
 			highlights: 'Highlights',
-			stack: 'Tech Stack',
+			stack: 'Tools & Methods',
 			github: 'View on GitHub',
 		},
 	},
@@ -590,7 +613,10 @@ const I18N = {
 		},
 		skills: {
 			eyebrow: '02 - Skill',
-			titleHtml: 'Tools yang saya pakai <em>setiap hari</em>.',
+			titleHtml: 'Tools, <em>dibuktikan lewat project</em>.',
+			hint: 'Setiap tool dihitung dari project saya. Klik untuk melihat di mana saya memakainya.',
+			projectOne: '1 project',
+			projectMany: '{n} project',
 		},
 		projects: {
 			eyebrow: '03 - Project',
@@ -599,6 +625,7 @@ const I18N = {
 			filterSystem: 'Desain Sistem',
 			filterData: 'Data & Analitik',
 			filterWeb: 'Pengembangan Web',
+			filterClear: 'Hapus filter',
 			viewDetails: 'Lihat Detail',
 		},
 		certifications: {
@@ -626,7 +653,7 @@ const I18N = {
 			close: 'Tutup',
 			gallery: 'Tangkapan Layar',
 			highlights: 'Poin Utama',
-			stack: 'Teknologi',
+			stack: 'Tools & Metode',
 			github: 'Lihat di GitHub',
 		},
 	},
